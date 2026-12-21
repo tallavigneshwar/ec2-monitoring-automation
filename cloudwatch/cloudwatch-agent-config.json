@@ -1,0 +1,21 @@
+{
+  "agent": { "metrics_collection_interval": 60, "run_as_user": "root" },
+  "metrics": {
+    "append_dimensions": { "InstanceId": "${aws:InstanceId}" },
+    "metrics_collected": {
+      "mem":  { "measurement": ["mem_used_percent"] },
+      "disk": { "measurement": ["disk_used_percent"], "resources": ["/"] },
+      "cpu":  { "measurement": ["cpu_usage_idle", "cpu_usage_user", "cpu_usage_system"], "totalcpu": true }
+    }
+  },
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          { "file_path": "/var/log/myapp/*.log", "log_group_name": "/ec2/myapp/app", "log_stream_name": "{instance_id}" },
+          { "file_path": "/var/log/ec2-automation.log", "log_group_name": "/ec2/myapp/automation", "log_stream_name": "{instance_id}" }
+        ]
+      }
+    }
+  }
+}
