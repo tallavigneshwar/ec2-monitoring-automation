@@ -1,0 +1,5 @@
+# Install with: crontab cron/crontab.txt  (edit paths first)
+*/5 * * * *  /home/ec2-user/ec2-monitoring-automation/scripts/health_check.sh http://localhost:8080/health myapp
+*/5 * * * *  /home/ec2-user/ec2-monitoring-automation/scripts/system_metrics.sh
+0 2 * * *    /home/ec2-user/ec2-monitoring-automation/scripts/cleanup_logs.sh /var/log/myapp 7
+30 2 * * *   /home/ec2-user/ec2-monitoring-automation/scripts/backup_to_s3.sh /var/www/myapp your-bucket-name
