@@ -41,3 +41,12 @@ CloudWatch alarms ──> SNS ──> email
 - Replaced N manual tasks with cron jobs
 - Alerts reach email within ~5 minutes of an incident
 - Disk usage kept under X% through automated log cleanup
+  
+
+## Author
+
+**Vigneshwar** Talla – https://github.com/tallavigneshwar
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
